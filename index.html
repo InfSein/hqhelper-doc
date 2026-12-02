@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // 同步读取主题偏好以防止首屏闪烁
+      try {
+        var scheme = localStorage.getItem('hqhelper-doc-color-scheme');
+        if (scheme === 'light' || scheme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = scheme;
+          document.documentElement.dataset.theme = scheme;
+        }
+      } catch (e) {
+        // 忽略隐私模式或存储受限异常
+      }
+    </script>
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <title>HqHelper 帮助文档</title>
+    <meta
+      name="description"
+      content="面向《最终幻想XIV》生产与采集玩家的 HqHelper 帮助文档，涵盖配方计算器、HQ 工作台、采集时钟、生产宏管理与市场价格分析。"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

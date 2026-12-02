@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+/* 主题与语义设计令牌（冷灰系 + HqHelper 翠绿强调色） */
+:root {
+  color-scheme: light dark;
+  --font-sans: 'SF Pro Text', 'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --surface-frame: light-dark(#F4F6F8, #0F1318);
+  --surface-canvas: light-dark(#FCFCFD, #141920);
+  --surface-elevated: light-dark(#FFFFFF, #1B222C);
+  --surface-subtle: light-dark(#EEF2F6, #212A36);
+  --border-subtle: light-dark(#E3E7ED, rgba(255, 255, 255, 0.09));
+  --border-strong: light-dark(#CBD3DF, rgba(255, 255, 255, 0.18));
+
+  --ink-primary: light-dark(#151A22, #EDF1F5);
+  --ink-secondary: light-dark(#525E6E, #94A2B4);
+  --ink-muted: light-dark(#6B788A, #7B899C);
+
+  --accent: light-dark(#138A4B, #4AD2A1);
+  --accent-hover: light-dark(#0E703C, #38BA8C);
+  --accent-soft: light-dark(rgba(19, 138, 75, 0.09), rgba(74, 210, 161, 0.14));
+  --accent-ink: light-dark(#FFFFFF, #081A12);
+
+  --callout-info-bg: light-dark(#F0F6FC, rgba(56, 139, 253, 0.1));
+  --callout-info-border: light-dark(#C9DEF4, rgba(56, 139, 253, 0.28));
+  --callout-info-ink: light-dark(#17538C, #7AB8FF);
+
+  --callout-warn-bg: light-dark(#FDF7EB, rgba(240, 160, 32, 0.1));
+  --callout-warn-border: light-dark(#F2D8A7, rgba(240, 160, 32, 0.28));
+  --callout-warn-ink: light-dark(#8A5300, #F2C97D);
+
+  --callout-tip-bg: light-dark(#EFF8F3, rgba(74, 210, 161, 0.1));
+  --callout-tip-border: light-dark(#C2E5D1, rgba(74, 210, 161, 0.28));
+  --callout-tip-ink: light-dark(#0F6B3A, #5FE0B5);
+}
+
+/* 将 <meta name="color-scheme"> 显式覆盖映射回 CSS color-scheme 与降级标记 */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* 针对暂不支持 light-dark() 的浏览器提供显式浅/深色变量兜底 */
+@supports not (color: light-dark(#fff, #000)) {
+  :root {
+    --surface-frame: #F4F6F8;
+    --surface-canvas: #FCFCFD;
+    --surface-elevated: #FFFFFF;
+    --surface-subtle: #EEF2F6;
+    --border-subtle: #E3E7ED;
+    --border-strong: #CBD3DF;
+    --ink-primary: #151A22;
+    --ink-secondary: #525E6E;
+    --ink-muted: #6B788A;
+    --accent: #138A4B;
+    --accent-hover: #0E703C;
+    --accent-soft: rgba(19, 138, 75, 0.09);
+    --accent-ink: #FFFFFF;
+    --callout-info-bg: #F0F6FC;
+    --callout-info-border: #C9DEF4;
+    --callout-info-ink: #17538C;
+    --callout-warn-bg: #FDF7EB;
+    --callout-warn-border: #F2D8A7;
+    --callout-warn-ink: #8A5300;
+    --callout-tip-bg: #EFF8F3;
+    --callout-tip-border: #C2E5D1;
+    --callout-tip-ink: #0F6B3A;
+  }
+
+  :root[data-theme="dark"] {
+    --surface-frame: #0F1318;
+    --surface-canvas: #141920;
+    --surface-elevated: #1B222C;
+    --surface-subtle: #212A36;
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --ink-primary: #EDF1F5;
+    --ink-secondary: #94A2B4;
+    --ink-muted: #7B899C;
+    --accent: #4AD2A1;
+    --accent-hover: #38BA8C;
+    --accent-soft: rgba(74, 210, 161, 0.14);
+    --accent-ink: #081A12;
+    --callout-info-bg: rgba(56, 139, 253, 0.1);
+    --callout-info-border: rgba(56, 139, 253, 0.28);
+    --callout-info-ink: #7AB8FF;
+    --callout-warn-bg: rgba(240, 160, 32, 0.1);
+    --callout-warn-border: rgba(240, 160, 32, 0.28);
+    --callout-warn-ink: #F2C97D;
+    --callout-tip-bg: rgba(74, 210, 161, 0.1);
+    --callout-tip-border: rgba(74, 210, 161, 0.28);
+    --callout-tip-ink: #5FE0B5;
+  }
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  accent-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-heading {
+  text-wrap: balance;
+}
+
+.prose-body {
+  text-wrap: pretty;
+}
+
+/* 原生模态框背景滚动锁定与遮罩 */
+dialog:modal {
+  overscroll-behavior: contain;
+  color: var(--ink-primary);
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(15, 19, 24, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+/* 右侧目录 Scrollspy：原生 scroll-target-group 与降级类名共用 */
+.toc-nav {
+  scroll-target-group: auto;
+}
+
+.toc-link:is(:target-current, .target-current) {
+  color: var(--accent);
+  font-weight: 600;
+  border-inline-start-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+/* FAQ 手风琴：基于原生 <details>，同时支持 Markdown 正文内的折叠问答 */
+.faq-accordion details,
+.markdown-body details {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 0.25rem;
+}
+
+.markdown-body details:first-of-type {
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 1rem;
+}
+
+.faq-accordion summary,
+.markdown-body summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.9rem 0.25rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-primary);
+  user-select: none;
+}
+
+.faq-accordion summary::-webkit-details-marker,
+.markdown-body summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion summary::before,
+.markdown-body summary::before {
+  content: "";
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  flex-shrink: 0;
+  border-inline-end: 1.75px solid currentColor;
+  border-block-end: 1.75px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+  color: var(--ink-secondary);
+}
+
+.faq-accordion details[open] > summary::before,
+.markdown-body details[open] > summary::before {
+  transform: rotate(45deg);
+  color: var(--accent);
+}
+
+.faq-accordion summary:hover,
+.markdown-body summary:hover {
+  color: var(--accent);
+}
+
+.faq-accordion details::details-content,
+.markdown-body details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-accordion details:not([open])::details-content,
+.markdown-body details:not([open])::details-content {
+  block-size: 0;
+}
+
+.markdown-body details > div {
+  padding: 0 0.5rem 1rem 1.25rem;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-accordion details::details-content,
+  .markdown-body details::details-content {
+    transition: block-size 0.24s ease, content-visibility 0.24s ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* 暗色模式下对浅底插图做温和对比度适配，避免大面积过刺眼 */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .editorial-illustration,
+:root[data-theme="dark"] .editorial-illustration {
+  filter: brightness(0.92) contrast(1.02);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .editorial-illustration {
+    filter: brightness(0.92) contrast(1.02);
+  }
+}
